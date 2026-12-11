@@ -18,6 +18,17 @@ public class PartidaAhorcado {
             progreso[i] = '_'; //  La relleno con guiones
         }
     }
+    public boolean probarLetra(char letra) { // Metodo que comprueba si la letra que ha metido el jugador esta dentro de la palabra secreta
+        letra = Character.toUpperCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                acierto = true;
+            }
+        }
+        return acierto;
+    }
 
   public String getProgreso() { // Para ir mostrando los aciertos 
         String resultado = "";
