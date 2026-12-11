@@ -6,35 +6,58 @@ public class PartidaAhorcado {
         "PERRO", "PLAYA", "COCHE", "LIBRO", "AMIGO",
         "GUITARRA", "VENTANA", "PELOTA", "MANZANA", "ZAPATO"
     };
-    
+
     private String palabraSecreta; // Variable para la palabra secreta
     private char[] progreso; // Variable que guarda guiones bajos para que la palabra sea acertada
+    private int fallos; // Contador de fallos 
 
     public PartidaAhorcado() {
-        Random random = new Random(); // Genera numeros random  
-        this.palabraSecreta = palabras[random.nextInt(palabras.length)]; // Pone en palabra secreta una palabrra random entre las diferentes palabras
-        this.progreso = new char[palabraSecreta.length()]; // Crea la variable progreso con el longitud de la palabra secreta
+        Random random = new Random(); // Genera numeros random
+        this.palabraSecreta = palabras[random.nextInt(palabras.length)]; // Pone en palabra secreta una palabra random entre las diferentes palabras
+        this.progreso = new char[palabraSecreta.length()]; // Crea la variable progreso con la longitud de la palabra secreta
         for (int i = 0; i < progreso.length; i++) {
-            progreso[i] = '_'; //  La relleno con guiones
+            progreso[i] = '_'; // La relleno con guiones
         }
+        this.fallos = 0;
     }
+
     public boolean probarLetra(char letra) { // Metodo que comprueba si la letra que ha metido el jugador esta dentro de la palabra secreta
-        letra = Character.toUpperCase(letra);
+        letra = Character.toUpperCase(letra); // La pasa a mayuscula para que de igual como la escriba el usuario
         boolean acierto = false;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letra) {
-                progreso[i] = letra;
+                progreso[i] = letra; // Cambia el guion por la letra acertada en esa posicion
                 acierto = true;
             }
+        }
+        if (!acierto) {
+            fallos++; // Si no ha acertado suma un fallo
         }
         return acierto;
     }
 
-  public String getProgreso() { // Para ir mostrando los aciertos 
+    public String getProgreso() { // Para ir mostrando los aciertos
         String resultado = "";
         for (int i = 0; i < progreso.length; i++) {
-            resultado += progreso[i] + " ";
+            resultado += progreso[i] + " "; // Pone un espacio entre cada caracter para que no salgan los guiones pegados
         }
         return resultado;
+    }
+
+    public int getFallos() {
+        return fallos;
+    }
+
+    public String getPalabraSecreta() {
+        return palabraSecreta;
+    }
+
+    public boolean haGanado() { // Comprueba si ya no queda ningun guion por descubrir
+        for (int i = 0; i < progreso.length; i++) {
+            if (progreso[i] == '_') {
+                return false;
+            }
+        }
+        return true;
     }
 }
