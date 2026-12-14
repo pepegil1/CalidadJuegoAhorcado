@@ -1,0 +1,30 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class PartidaAhorcadoTest {
+
+    @Test
+    public void testEstadoInicial() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        assertEquals(0, partida.getFallos());
+        assertFalse(partida.haGanado());
+        assertTrue(partida.getProgreso().contains("_"));
+    }
+
+    @Test
+    public void testAcertarLetra() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        char letraCorrecta = partida.getPalabraSecreta().charAt(0);
+        assertTrue(partida.probarLetra(letraCorrecta));
+        assertEquals(0, partida.getFallos());
+        assertTrue(partida.getProgreso().contains(String.valueOf(letraCorrecta)));
+    }
+
+    @Test
+    public void testAcertarLetraMinuscula() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        char letraMinuscula = Character.toLowerCase(partida.getPalabraSecreta().charAt(0));
+        assertTrue(partida.probarLetra(letraMinuscula));
+        assertEquals(0, partida.getFallos());
+    }
+}
