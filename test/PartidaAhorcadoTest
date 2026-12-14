@@ -34,4 +34,15 @@ public class PartidaAhorcadoTest {
         assertFalse(partida.probarLetra('X'));
         assertEquals(1, partida.getFallos());
     }
+
+    @Test
+    public void testGanarPartida() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        String palabra = partida.getPalabraSecreta();
+        for (int i = 0; i < palabra.length(); i++) {
+            partida.probarLetra(palabra.charAt(i));
+        }
+        assertTrue(partida.haGanado());
+        assertEquals(0, partida.getFallos());
+    }
 }
