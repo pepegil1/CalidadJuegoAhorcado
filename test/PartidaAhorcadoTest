@@ -27,4 +27,11 @@ public class PartidaAhorcadoTest {
         assertTrue(partida.probarLetra(letraMinuscula));
         assertEquals(0, partida.getFallos());
     }
+
+    @Test
+    public void testFallarLetra() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        assertFalse(partida.probarLetra('X'));
+        assertEquals(1, partida.getFallos());
+    }
 }
