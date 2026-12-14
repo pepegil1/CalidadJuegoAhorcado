@@ -45,4 +45,15 @@ public class PartidaAhorcadoTest {
         assertTrue(partida.haGanado());
         assertEquals(0, partida.getFallos());
     }
+
+    @Test
+    public void testAgotarFallos() {
+        PartidaAhorcado partida = new PartidaAhorcado();
+        char[] letrasIncorrectas = {'X', 'K', 'W', 'Q', 'F', 'S'};
+        for (int i = 0; i < letrasIncorrectas.length; i++) {
+            partida.probarLetra(letrasIncorrectas[i]);
+        }
+        assertEquals(6, partida.getFallos());
+        assertFalse(partida.haGanado());
+    }
 }
