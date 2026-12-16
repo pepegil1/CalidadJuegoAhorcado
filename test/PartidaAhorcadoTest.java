@@ -56,4 +56,12 @@ public class PartidaAhorcadoTest {
         assertEquals(6, partida.getFallos());
         assertFalse(partida.haGanado());
     }
+
+    @Test
+    public void testPalabraPersonalizada() {
+        PartidaAhorcado partida = new PartidaAhorcado("casa");
+        assertEquals("CASA", partida.getPalabraSecreta());
+        assertEquals(0, partida.getFallos());
+        assertEquals("_ _ _ _ ", partida.getProgreso());
+    }
 }
