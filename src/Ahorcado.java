@@ -91,6 +91,7 @@ public class Ahorcado {
             DibujoAhorcado.mostrar(partida.getFallos());
             System.out.println("Palabra: " + partida.getProgreso());
             System.out.println("Fallos: " + partida.getFallos() + "/6");
+            System.out.println("Letras probadas: " + partida.getLetrasProbadas());
             System.out.print("Prueba con una letra: ");
 
             String entrada = sc.nextLine();
@@ -101,6 +102,11 @@ public class Ahorcado {
             }
 
             char letra = entrada.charAt(0);
+            if (partida.yaProbada(letra)) { // Si la letra ya se probo antes, aviso y no consume intento
+                System.out.println("Esa letra ya la has probado, prueba otra.\n");
+                continue;
+            }
+
             if (partida.probarLetra(letra)) {
                 System.out.println("La letra esta");
             } else {
