@@ -64,4 +64,14 @@ public class PartidaAhorcadoTest {
         assertEquals(0, partida.getFallos());
         assertEquals("_ _ _ _ ", partida.getProgreso());
     }
+
+    @Test
+    public void testLetraRepetidaFalladaNoSumaFallo() {
+        PartidaAhorcado partida = new PartidaAhorcado("SOL");
+        assertFalse(partida.probarLetra('z'));
+        assertEquals(1, partida.getFallos());
+        assertTrue(partida.yaProbada('Z'));
+        assertFalse(partida.probarLetra('Z'));
+        assertEquals(1, partida.getFallos());
+    }
 }
