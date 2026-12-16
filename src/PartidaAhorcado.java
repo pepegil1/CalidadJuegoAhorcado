@@ -10,6 +10,7 @@ public class PartidaAhorcado {
     private String palabraSecreta; // Variable para la palabra secreta
     private char[] progreso; // Variable que guarda guiones bajos para que la palabra sea acertada
     private int fallos; // Contador de fallos (maximo 6)
+    private String letrasProbadas; // Guarda todas las letras que ya ha probado el jugador
 
     public PartidaAhorcado() {
         Random random = new Random(); // Genera numeros random
@@ -19,6 +20,7 @@ public class PartidaAhorcado {
             progreso[i] = '_'; // La relleno con guiones
         }
         this.fallos = 0;
+        this.letrasProbadas = "";
     }
 
     public PartidaAhorcado(String palabra) { // Constructor para cuando la palabra la escribe otro jugador
@@ -28,10 +30,25 @@ public class PartidaAhorcado {
             progreso[i] = '_'; // La relleno con guiones
         }
         this.fallos = 0;
+        this.letrasProbadas = "";
+    }
+
+    public boolean yaProbada(char letra) { // Comprueba si la letra ya se ha introducido antes
+        letra = Character.toUpperCase(letra);
+        return letrasProbadas.indexOf(letra) != -1;
+    }
+
+    public String getLetrasProbadas() { // Devuelve las letras que ya se han probado
+        return letrasProbadas;
     }
 
     public boolean probarLetra(char letra) { // Metodo que comprueba si la letra que ha metido el jugador esta dentro de la palabra secreta
         letra = Character.toUpperCase(letra); // La pasa a mayuscula para que de igual como la escriba el usuario
+        if (yaProbada(letra)) { // Si la letra ya se probo antes, no suma ningun fallo
+            return palabraSecreta.indexOf(letra) != -1;
+        }
+        letrasProbadas += letra; // Guardo la letra nueva en el historial de letras probadas
+
         boolean acierto = false;
         for (int i = 0; i < palabraSecreta.length(); i++) {
             if (palabraSecreta.charAt(i) == letra) {
