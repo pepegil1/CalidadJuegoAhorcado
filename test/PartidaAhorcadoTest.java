@@ -74,4 +74,13 @@ public class PartidaAhorcadoTest {
         assertFalse(partida.probarLetra('Z'));
         assertEquals(1, partida.getFallos());
     }
+
+    @Test
+    public void testLetraRepetidaAcertadaYHistorial() {
+        PartidaAhorcado partida = new PartidaAhorcado("SOL");
+        assertTrue(partida.probarLetra('s'));
+        assertTrue(partida.probarLetra('S'));
+        assertEquals(0, partida.getFallos());
+        assertEquals("S", partida.getLetrasProbadas());
+    }
 }
