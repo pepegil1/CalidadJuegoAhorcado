@@ -9,12 +9,21 @@ public class PartidaAhorcado {
 
     private String palabraSecreta; // Variable para la palabra secreta
     private char[] progreso; // Variable que guarda guiones bajos para que la palabra sea acertada
-    private int fallos; // Contador de fallos 
+    private int fallos; // Contador de fallos (maximo 6)
 
     public PartidaAhorcado() {
         Random random = new Random(); // Genera numeros random
         this.palabraSecreta = palabras[random.nextInt(palabras.length)]; // Pone en palabra secreta una palabra random entre las diferentes palabras
         this.progreso = new char[palabraSecreta.length()]; // Crea la variable progreso con la longitud de la palabra secreta
+        for (int i = 0; i < progreso.length; i++) {
+            progreso[i] = '_'; // La relleno con guiones
+        }
+        this.fallos = 0;
+    }
+
+    public PartidaAhorcado(String palabra) { // Constructor para cuando la palabra la escribe otro jugador
+        this.palabraSecreta = palabra.toUpperCase(); // La paso a mayusculas para que no haya problemas al comparar
+        this.progreso = new char[palabraSecreta.length()]; // Crea progreso con el tamano de la palabra que ha metido el jugador
         for (int i = 0; i < progreso.length; i++) {
             progreso[i] = '_'; // La relleno con guiones
         }
